@@ -67,7 +67,8 @@ public class CategoriesController
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
         // insert the category and return it with status 201 Created
-        return null;
+        categoryService.create(category);
+        return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId

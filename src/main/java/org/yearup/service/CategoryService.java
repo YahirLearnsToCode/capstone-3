@@ -1,5 +1,6 @@
 package org.yearup.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
@@ -25,7 +26,13 @@ public class CategoryService
     public Category getById(int categoryId)
     {
         // get category by id
-        return categoryRepository.findById(categoryId).orElse(null);
+            Category category = categoryRepository.findById(categoryId).orElse(null);
+
+            if (category == null) {
+                throw new EntityNotFoundException();
+            }
+
+            return category;
     }
 
     public Category create(Category category)

@@ -55,5 +55,9 @@ public class CategoryService
     public void delete(int categoryId)
     {
         // delete category
+        if (categoryRepository.findById(categoryId).orElse(null) == null) {
+            throw new EntityNotFoundException();
+        }
+         categoryRepository.deleteById(categoryId);
     }
 }

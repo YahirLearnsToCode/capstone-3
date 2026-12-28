@@ -44,7 +44,12 @@ public class CategoryService
     public Category update(int categoryId, Category category)
     {
         // update category and return the updated category
-        return null;
+        // checking if category exists first before updating
+        if (categoryRepository.findById(categoryId).orElse(null) == null) {
+            throw new EntityNotFoundException();
+        }
+        category.setCategoryId(categoryId);
+        return categoryRepository.save(category);
     }
 
     public void delete(int categoryId)

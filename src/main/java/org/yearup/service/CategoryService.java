@@ -1,6 +1,7 @@
 package org.yearup.service;
 
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
@@ -41,6 +42,7 @@ public class CategoryService
         return categoryRepository.save(category);
     }
 
+    @Transactional
     public Category update(int categoryId, Category category)
     {
         // update category and return the updated category
@@ -52,6 +54,7 @@ public class CategoryService
         return categoryRepository.save(category);
     }
 
+    @Transactional
     public void delete(int categoryId)
     {
         // delete category

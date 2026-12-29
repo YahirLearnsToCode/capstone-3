@@ -5,7 +5,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
 import org.yearup.service.ProductService;
 import org.yearup.service.ShoppingCartService;
@@ -24,7 +27,7 @@ public class ShoppingCartController {
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
-    public ShoppingCartController (ShoppingCartService shoppingCartService, UserService userService) {
+    public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService) {
         this.shoppingCartService = shoppingCartService;
         this.userService = userService;
     }
@@ -53,14 +56,26 @@ public class ShoppingCartController {
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        ShoppingCart cart =shoppingCartService.addProductToCart(id, userId);
+        ShoppingCart cart = shoppingCartService.addProductToCart(id, userId);
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
     // add a PUT method to update an existing product in the cart - the url should be
     // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
+    @PutMapping("/products/{id}")
+    public ShoppingCart updateProduct(@PathVariable int id, @RequestBody ShoppingCartItem item, Principal principal) {
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
 
+        int quantity = item.getQuantity();
+
+        if (shoppingCartService.getByUserId(userId) == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+
+        return shoppingCartService.update(id, userId, quantity);
+    }
 
     // add a DELETE method to clear all products from the current users cart
     // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)

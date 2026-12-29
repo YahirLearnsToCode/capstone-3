@@ -31,6 +31,7 @@ public class ShoppingCartService {
 
             ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
             shoppingCartItem.setProduct(product);
+            shoppingCartItem.setQuantity(i.getQuantity());
 
             shoppingCart.add(shoppingCartItem);
         }

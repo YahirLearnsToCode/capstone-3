@@ -53,8 +53,8 @@ public class ShoppingCartController {
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        shoppingCartService.addProductToCart(id, userId);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        ShoppingCart cart =shoppingCartService.addProductToCart(id, userId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
     // add a PUT method to update an existing product in the cart - the url should be

@@ -1,0 +1,760 @@
+/* ==========================================================================
+   Captain Dave theme for easyshop
+   --------------------------------------------------------------------------
+   This file only changes how the shop LOOKS. It is loaded after main.css and
+   overrides its styles. No JavaScript, element ids, onclick handlers or
+   Mustache template tags were changed.
+
+   To switch the theme off, remove the <link> to this file in index.html.
+   ========================================================================== */
+
+/* ---------- Fonts (bundled in css/fonts, both under the SIL Open Font License) */
+@font-face { font-family: "Grandstander"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/grandstander-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Grandstander"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/grandstander-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/nunito-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/nunito-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/nunito-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/nunito-latin-800-normal.woff2") format("woff2"); }
+
+/* ---------- Colors, taken from Dave's design */
+:root
+{
+    --dave-navy: #1B2C4D;        /* coat, shadows */
+    --dave-navy-light: #283C60;  /* coat highlight */
+    --dave-brass: #F2B33D;       /* buttons and braid */
+    --dave-brass-deep: #D08C24;
+    --dave-cream: #FBF6EA;       /* cap */
+    --dave-sand: #F3EAD6;        /* the dock */
+    --dave-line: #E3D5B6;
+    --dave-sea: #7FC6CF;
+    --dave-price: #7A420C;       /* beard brown, readable on cream */
+    --dave-coral: #B23F29;
+    --dave-text-soft: #3B4A66;
+
+    --dave-heading: "Grandstander", "Trebuchet MS", sans-serif;
+    --dave-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+body
+{
+    font-family: var(--dave-body);
+    background-color: var(--dave-sand);
+    color: var(--dave-navy);
+}
+
+h1, h2, h3, h4, h5, .modal-title
+{
+    font-family: var(--dave-heading);
+    font-weight: 800;
+    color: var(--dave-navy);
+    letter-spacing: -0.01em;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-range:focus-visible
+{
+    outline: 3px solid var(--dave-brass);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   Header: navy like Dave's coat, with a scalloped edge
+   ========================================================================== */
+header
+{
+    position: relative;
+    z-index: 5;
+    min-height: 76px;
+    padding: 10px 28px;
+    background: var(--dave-navy);
+    color: var(--dave-cream);
+    border-bottom: 0;
+    box-shadow: none;
+}
+
+header::after
+{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -12px;
+    height: 12px;
+    background: radial-gradient(circle at 14px 0, var(--dave-navy) 13.5px, transparent 14px) repeat-x;
+    background-size: 28px 12px;
+    pointer-events: none;
+}
+
+header div
+{
+    height: auto;
+    align-items: center;
+}
+
+header #links
+{
+    gap: 4px;
+    align-items: center;
+    padding-right: 20px;
+}
+
+/* Dave's head next to the logo */
+header #links::before
+{
+    content: "";
+    flex: none;
+    width: 66px;
+    height: 56px;
+    margin-right: 6px;
+    background: url("../images/dave/dave-steady.png") center / contain no-repeat;
+}
+
+header img
+{
+    height: 46px;
+    width: auto;
+    margin-right: 16px;
+}
+
+header a
+{
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: var(--dave-cream);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+header a:hover
+{
+    background: rgba(251, 246, 234, 0.12);
+    color: var(--dave-brass);
+}
+
+/* Shopping cart: a brass button with a count badge */
+header .cart
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    min-height: 44px;
+    margin-left: 12px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--dave-brass);
+    color: var(--dave-navy);
+    font-size: 20px;
+}
+
+header .cart:hover
+{
+    background: var(--dave-cream);
+}
+
+header .cart #cart-items
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--dave-navy);
+    color: var(--dave-cream);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   Page layout
+   ========================================================================== */
+main
+{
+    gap: 20px;
+    margin-top: 30px;
+    height: calc(90vh - 30px);
+    padding: 0 20px;
+}
+
+/* ---------- Filter sidebar, with Captain Dave standing at the bottom */
+main > .filter-box
+{
+    position: relative;
+    width: auto;
+    padding: 24px 24px 300px;
+    border: 2px solid var(--dave-line);
+    border-radius: 28px;
+    background: var(--dave-cream) url("../images/dave/dave-body.png") no-repeat center bottom 14px / 196px auto;
+    overflow: hidden;
+}
+
+/* His speech bubble */
+main > .filter-box::after
+{
+    content: "Ahoy, shipmate!";
+    position: absolute;
+    left: 50%;
+    bottom: 254px;
+    transform: translateX(-50%);
+    padding: 8px 18px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border: 2px solid var(--dave-line);
+    font-family: var(--dave-heading);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--dave-navy);
+    white-space: nowrap;
+}
+
+main > .filter-box h3
+{
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.form-select,
+.form-control
+{
+    border: 2px solid var(--dave-line);
+    border-radius: 16px;
+    background-color: #FFFFFF;
+    color: var(--dave-navy);
+    font-weight: 700;
+}
+
+.form-select:focus,
+.form-control:focus
+{
+    border-color: var(--dave-brass-deep);
+    box-shadow: 0 0 0 4px rgba(242, 179, 61, 0.3);
+}
+
+.form-floating > label,
+.form-label
+{
+    color: var(--dave-text-soft);
+    font-weight: 700;
+}
+
+.form-range::-webkit-slider-thumb { background: var(--dave-navy); }
+.form-range::-moz-range-thumb { background: var(--dave-navy); }
+.form-range::-webkit-slider-runnable-track { background: var(--dave-line); }
+.form-range::-moz-range-track { background: var(--dave-line); }
+.form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(242, 179, 61, 0.45); }
+.form-range:focus::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(242, 179, 61, 0.45); }
+
+/* ---------- Product grid */
+main > .content
+{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 20px;
+    height: 100%;
+    padding: 4px 8px 28px 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-color: var(--dave-navy-light) transparent;
+}
+
+.product
+{
+    gap: 14px;
+    margin: 0;
+    padding: 20px;
+    border: 2px solid var(--dave-line);
+    border-radius: 26px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 0 var(--dave-line);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product:hover
+{
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--dave-line);
+}
+
+.product h4
+{
+    font-size: 21px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.product .photo
+{
+    align-items: flex-start;
+    gap: 14px;
+    padding: 0 0 12px;
+}
+
+.product .photo > img
+{
+    width: 46%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px solid var(--dave-line);
+    border-radius: 18px;
+    background: var(--dave-sand);
+}
+
+.product .price,
+.content-form .price
+{
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #FFF1D2;
+    color: var(--dave-price);
+    font-family: var(--dave-heading);
+    font-weight: 800;
+    font-size: 24px;
+}
+
+.product p
+{
+    margin: 0;
+    color: var(--dave-text-soft);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Logged out: the shop hides Add to Cart, so close up the space it leaves */
+.product .add-button.invisible
+{
+    display: none;
+}
+
+/* ==========================================================================
+   Buttons: chunky rounded pills
+   ========================================================================== */
+.btn
+{
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-family: var(--dave-body);
+    font-weight: 800;
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.product .add-button .btn-success,
+.btn-primary
+{
+    background: var(--dave-navy);
+    border: 2px solid var(--dave-navy);
+    color: var(--dave-cream);
+}
+
+.product .add-button .btn-success
+{
+    width: 100%;
+}
+
+.product .add-button .btn-success:hover,
+.btn-primary:hover
+{
+    background: var(--dave-brass);
+    border-color: var(--dave-brass);
+    color: var(--dave-navy);
+}
+
+.btn-secondary
+{
+    background: var(--dave-sand);
+    border: 2px solid var(--dave-line);
+    color: var(--dave-navy);
+}
+
+.btn-secondary:hover
+{
+    background: var(--dave-line);
+    border-color: var(--dave-line);
+    color: var(--dave-navy);
+}
+
+.btn-danger
+{
+    background: var(--dave-coral);
+    border: 2px solid var(--dave-coral);
+    color: #FFFFFF;
+}
+
+.btn-danger:hover
+{
+    background: #8E2F1D;
+    border-color: #8E2F1D;
+}
+
+.btn-outline-danger
+{
+    align-self: flex-start;
+    border: 2px solid var(--dave-navy);
+    color: var(--dave-navy);
+    background: transparent;
+}
+
+.btn-outline-danger:hover
+{
+    background: var(--dave-navy);
+    border-color: var(--dave-navy);
+    color: var(--dave-cream);
+}
+
+/* ==========================================================================
+   Cart and profile pages
+   ========================================================================== */
+main > .content-form
+{
+    padding: 28px 34px;
+    border: 2px solid var(--dave-line);
+    border-radius: 28px;
+    background: #FFFFFF;
+    overflow-y: auto;
+}
+
+main > .content-form h1
+{
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+main > .content-form .cart-header
+{
+    padding-bottom: 14px;
+    margin-bottom: 4px;
+    border-bottom: 2px solid var(--dave-line);
+}
+
+main > .content-form .cart-header h1
+{
+    margin: 0;
+}
+
+main > .content-form .cart-item
+{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 0;
+    border-bottom: 2px dashed var(--dave-line);
+    color: var(--dave-text-soft);
+}
+
+.content-form .cart-item h4
+{
+    margin: 0;
+    font-size: 22px;
+}
+
+.content-form .photo
+{
+    align-items: center;
+    gap: 16px;
+}
+
+.content-form .photo img
+{
+    width: 96px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px solid var(--dave-line);
+    border-radius: 16px;
+}
+
+.content-form .cart-total
+{
+    color: var(--dave-price);
+}
+
+/* ==========================================================================
+   Pop-ups: login and product photo
+   ========================================================================== */
+.modal
+{
+    background-color: rgba(27, 44, 77, 0.55);
+}
+
+.modal-content
+{
+    border: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--dave-cream);
+    box-shadow: 0 14px 0 rgba(27, 44, 77, 0.25);
+}
+
+.modal-header
+{
+    gap: 12px;
+    padding: 16px 24px;
+    border-bottom: 0;
+    background: var(--dave-navy);
+}
+
+.modal-header .modal-title
+{
+    color: var(--dave-cream);
+    font-size: 26px;
+}
+
+.modal-header .btn-close
+{
+    filter: none;   /* this Bootstrap theme's X is already white */
+    opacity: 1;
+}
+
+/* Dave greets you on the login form */
+#login-form .modal-header::before
+{
+    content: "";
+    flex: none;
+    width: 62px;
+    height: 52px;
+    background: url("../images/dave/dave-wow.png") center / contain no-repeat;
+}
+
+.modal-body
+{
+    padding: 24px;
+}
+
+.modal-footer
+{
+    padding: 0 24px 22px;
+    border-top: 0;
+}
+
+.modal-body img
+{
+    border-radius: 18px;
+}
+
+/* ==========================================================================
+   Messages: Dave reacts to them
+   ========================================================================== */
+#errors
+{
+    z-index: 20;
+    padding: 12px 20px 0 0;
+    opacity: 1;
+}
+
+#errors .alert
+{
+    display: flex;
+    align-items: center;
+    min-height: 76px;
+    margin-bottom: 8px !important;
+    padding: 14px 48px 14px 84px;
+    border: 2px solid;
+    border-radius: 22px;
+    font-weight: 800;
+    background-repeat: no-repeat;
+    background-position: 14px center;
+    background-size: 58px auto;
+    box-shadow: 0 6px 0 rgba(27, 44, 77, 0.18);
+}
+
+/* Something went wrong: Dave is cross */
+#errors .alert-warning
+{
+    background-color: #FFF1D2;
+    border-color: var(--dave-brass-deep);
+    color: #5A3407;
+    background-image: url("../images/dave/dave-cross.png");
+}
+
+/* It worked: Dave laughs */
+#errors .alert-success
+{
+    background-color: #E3F4EF;
+    border-color: #3F9C86;
+    color: #154A3E;
+    background-image: url("../images/dave/dave-laugh.png");
+}
+
+#errors .alert .btn-close
+{
+    filter: brightness(0);   /* dark X on the light messages */
+    opacity: 0.75;
+}
+
+/* ==========================================================================
+   Smaller screens
+   ========================================================================== */
+@media (max-width: 1280px)
+{
+    main > .content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-height: 820px)
+{
+    main > .filter-box { padding-bottom: 230px; background-size: 150px auto; }
+    main > .filter-box::after { bottom: 196px; font-size: 17px; }
+}
+
+@media (max-height: 680px)
+{
+    main > .filter-box { padding-bottom: 24px; background-image: none; }
+    main > .filter-box::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .product, .product:hover { transition: none; transform: none; }
+}
+
+/* Tablets and phones: stack the filter above the products */
+@media (max-width: 900px)
+{
+    header { height: auto; flex-wrap: wrap; padding: 10px 14px; }
+    header #links { flex-wrap: wrap; padding-right: 0; }
+    header a { padding: 0 12px; }
+    header img { margin-right: 4px; }
+
+    main { grid-template-columns: minmax(0, 1fr); height: auto; padding: 0 14px 24px; }
+    main > .filter-box { padding: 20px 20px 12px; background-image: none; }
+    main > .filter-box::after { display: none; }
+    main > .filter-box:has(+ .content-form) { display: none; }
+    main > .content { height: auto; overflow: visible; padding: 0 0 12px; }
+    main > .content-form { padding: 22px 18px; }
+
+    .modal { position: fixed; padding: 20px 14px; overflow-y: auto; }
+    .modal-dialog { width: 100%; max-width: 500px; }
+    #errors { position: fixed; top: 0; left: 0; width: 100%; padding: 12px 14px 0; pointer-events: none; }
+    #errors > div { width: 100%; max-width: 420px; pointer-events: auto; }
+}
+
+@media (max-width: 560px)
+{
+    main > .content { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Finishing touches for in-between window sizes */
+#errors { left: 0; width: 100%; box-sizing: border-box; }   /* no sideways scrollbar */
+
+.product .photo { flex-wrap: wrap; }                        /* long prices drop below the photo */
+
+@media (min-width: 901px) and (max-height: 680px)
+{
+    /* cart and profile pages have an empty sidebar, so Dave still fits */
+    main > .filter-box:has(+ .content-form) { background-image: url("../images/dave/dave-body.png"); }
+}
+
+/* ==========================================================================
+   Filter bar above the products
+   ========================================================================== */
+main:has(> .filter-bar) { display: flex; flex-direction: column; gap: 22px; height: auto; padding-bottom: 28px; }
+
+.filter-bar
+{
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 26px 22px;
+    background: var(--dave-cream);
+    border: 2px solid var(--dave-line);
+    border-radius: 30px;
+}
+
+/* ---------- categories */
+.chips { position: relative; display: flex; flex-wrap: wrap; gap: 4px; justify-self: start; padding: 5px; border-radius: 28px; background: var(--dave-sand); }
+.chip { position: relative; cursor: pointer; }
+.chip span { display: flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 800; transition: color .25s; }
+.chip input, .dot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.chip:hover span { color: var(--dave-price); }
+.chip input:checked + span { color: var(--dave-cream); }
+.chip input:focus-visible + span { outline: 3px solid var(--dave-brass); outline-offset: 2px; }
+.chip-slide { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: var(--dave-navy); transition: transform .38s cubic-bezier(.3, 1.35, .5, 1), width .3s, height .3s; }
+
+.filter-row { display: flex; flex-wrap: wrap; gap: 18px 44px; }
+.filter-label { margin-bottom: 8px; font-weight: 700; color: var(--dave-text-soft); }
+.filter-label strong { margin-left: 6px; font-weight: 800; color: var(--dave-navy); font-variant-numeric: tabular-nums; }
+
+/* ---------- one price track with two handles */
+.price-filter { flex: 0 1 300px; min-width: 220px; }
+.price-slider { --from: 0; --to: 1; position: relative; height: 44px; }
+.price-slider::before, .price-slider::after { content: ""; position: absolute; top: 17px; height: 10px; border-radius: 5px; }
+.price-slider::before { left: 0; right: 0; background: var(--dave-line); }
+.price-slider::after { left: calc(14px + (100% - 28px) * var(--from)); right: calc(14px + (100% - 28px) * (1 - var(--to))); background: var(--dave-brass); }
+.price-slider input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.price-slider input::-webkit-slider-runnable-track { background: none; }
+.price-slider input::-moz-range-track { background: none; }
+.price-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--dave-navy); border: 4px solid var(--dave-cream); box-shadow: 0 0 0 2px var(--dave-navy); cursor: grab; pointer-events: auto; transition: transform .15s; }
+.price-slider input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; background: var(--dave-navy); border: 4px solid var(--dave-cream); box-shadow: 0 0 0 2px var(--dave-navy); cursor: grab; pointer-events: auto; transition: transform .15s; }
+.price-slider input:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.18); }
+.price-slider input:active::-moz-range-thumb { cursor: grabbing; transform: scale(1.18); }
+.price-slider input:focus-visible { outline: none; }
+.price-slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px var(--dave-brass); }
+.price-slider input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 5px var(--dave-brass); }
+
+/* ---------- color dots */
+.color-filter { flex: 1 1 420px; min-width: 0; }
+.dots { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -5px; }
+.dot { position: relative; display: grid; place-items: center; width: 40px; height: 40px; cursor: pointer; }
+.dot span { width: 28px; height: 28px; border-radius: 50%; background: var(--dot); box-shadow: inset 0 0 0 2px rgba(27, 44, 77, .16); transition: transform .28s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s; }
+.dot:hover span { transform: scale(1.14); }
+.dot input:checked + span { transform: scale(.82); box-shadow: 0 0 0 4px var(--dave-cream), 0 0 0 8px var(--dave-navy); }
+.dot input:focus-visible + span { outline: 3px solid var(--dave-brass); outline-offset: 8px; }
+.dot.any span { background: conic-gradient(#d63b2f, #f6cf45, #4c9f49, #45cfc4, #3a78cf, #b9a5e2, #d63b2f); }
+.dot.clear span { background: repeating-conic-gradient(#d5dbe0 0 25%, #ffffff 0 50%) 0 0 / 14px 14px; }
+
+/* ---------- Dave counts what he finds */
+.filter-dave { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.filter-dave p { margin: 0; font-family: var(--dave-heading); font-weight: 700; font-size: 19px; }
+
+@media (min-width: 1000px)
+{
+    .filter-bar { padding-right: 330px; }
+    .filter-dave { position: absolute; right: 0; top: 0; bottom: 0; width: 320px; flex-direction: column; align-items: flex-start; justify-content: center; flex-wrap: nowrap; padding-right: 150px; border-radius: 0 28px 28px 0; background: url("../images/dave/dave-body.png") no-repeat right 14px top 20px / 146px auto; }
+    .filter-dave p { padding: 9px 15px; border: 2px solid var(--dave-line); border-radius: 18px; background: #FFFFFF; line-height: 1.2; }
+}
+
+/* ---------- products under the bar */
+main > .filter-bar + .content { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); height: auto; min-height: 60vh; padding: 0 0 10px; overflow: visible; }
+.no-products { grid-column: 1 / -1; display: grid; justify-items: center; align-content: start; gap: 12px; padding: 40px 20px; text-align: center; }
+.no-products::before { content: ""; width: 120px; height: 104px; background: url("../images/dave/dave-wow.png") center / contain no-repeat; }
+.no-products h3, .no-products p { margin: 0; }
+
+/* ---------- register */
+header .register-link { background: var(--dave-brass); color: var(--dave-navy); margin-left: 6px; }
+header .register-link:hover { background: var(--dave-cream); color: var(--dave-navy); }
+.modal-footer .form-swap { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font-weight: 800; color: var(--dave-navy); }
+.form-error { margin: 0; font-weight: 800; color: var(--dave-coral); }
+#register-form .modal-header::before { content: ""; flex: none; width: 62px; height: 52px; background: url("../images/dave/dave-laugh.png") center / contain no-repeat; }
+
+@media (max-width: 900px)
+{
+    main:has(> .filter-bar) { padding: 0 14px 24px; gap: 16px; }
+    .filter-bar { padding: 16px 16px 18px; border-radius: 26px; }
+    .chip span { padding: 0 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .chip-slide, .chip span, .dot span, .price-slider input::-webkit-slider-thumb { transition: none; } }
+@media (max-width: 600px)
+{
+    /* one swipeable row of colors on phones */
+    .color-filter { flex-basis: 100%; }
+    .dots { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 12px 6px; scrollbar-width: none; }
+    .dot { flex: none; width: 44px; height: 44px; }
+}
+
+/* The page scrolls as one, so pop-ups and messages stay on screen, and so does the header */
+.modal { position: fixed; left: 0; overflow-y: auto; }
+#errors { position: fixed; top: 0; pointer-events: none; }
+#errors > div { pointer-events: auto; }
+@media (min-width: 901px) { header { position: sticky; top: 0; } }

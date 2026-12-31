@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dave's Easy Shop: the game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="game/style.css">
+</head>
+<!-- data-shop is the page that opens when Dave shows you his shop -->
+<body data-shop="index.html">
+    <canvas id="view" tabindex="0" aria-label="A small island with a flea market, a beach and a dock"></canvas>
+
+    <div id="loading">
+        <h2>Dave's Easy Shop</h2>
+        <div class="track"><div id="bar"></div></div>
+        <div id="loadwords">Rowing ashore</div>
+    </div>
+
+    <div id="title" hidden>
+        <form id="start" autocomplete="off">
+            <h1>Dave's Easy Shop</h1>
+            <p class="blurb">A small island, a big pile of treasures, and one captain who can't say no to a yard sale.</p>
+            <div class="field"><label for="name">Your name</label><input id="name" maxlength="14" placeholder="shipmate" spellcheck="false"></div>
+            <div class="field"><span id="jacketlabel">Your jacket</span><div id="jackets" role="radiogroup" aria-labelledby="jacketlabel"></div></div>
+            <button class="go" type="submit">Step ashore</button>
+        </form>
+    </div>
+
+    <div id="hud" hidden>
+        <div id="corner"><div id="bag" hidden></div><button id="sound" type="button">Sound on</button></div>
+        <div id="help"><span class="keys">Walk with WASD or the arrow keys. Hold Shift to run. Drag to look around.</span><span class="touch">Left thumb to walk. Right thumb to look around.</span></div>
+        <button id="talk" type="button" hidden>Talk to Dave <kbd>E</kbd></button>
+    </div>
+    <div id="stick" hidden><div id="knob"></div></div>
+
+    <div id="speech" hidden>
+        <div id="choices" hidden></div>
+        <div id="bubble"><div id="who">Dave</div><p id="words" aria-hidden="true"></p><p id="spoken" class="quiet" aria-live="polite"></p><div id="more" hidden></div></div>
+    </div>
+
+    <div id="shop" role="dialog" aria-modal="true" aria-label="Dave's Easy Shop" hidden>
+        <div id="counter">
+            <header><h2>Dave's Easy Shop</h2><button id="leave" type="button">Back to Dave</button></header>
+            <iframe id="frame" title="easyshop"></iframe>
+        </div>
+    </div>
+
+    <div id="no3d" hidden><h2>This browser can't draw the island</h2><p>The shop still works without it.</p><a href="index.html">Open the shop</a></div>
+    <script type="module" src="game/game.js"></script>
+</body>
+</html>

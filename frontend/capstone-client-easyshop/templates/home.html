@@ -1,0 +1,52 @@
+<section class="filter-bar" aria-label="Filter products">
+    <div class="chips" id="category-chips" role="radiogroup" aria-label="Category">
+        <span class="chip-slide" id="chip-slide" aria-hidden="true"></span>
+        <label class="chip"><input type="radio" name="category" value="0" checked onchange="setCategory(this)"><span>Show All</span></label>
+    </div>
+
+    <div class="filter-row">
+        <div class="price-filter">
+            <div class="filter-label">Price <strong>$<span id="min-price-display">0</span> to $<span id="max-price-display">1500+</span></strong></div>
+            <div class="price-slider" id="price-slider">
+                <input type="range" id="min-price" min="0" max="1500" step="5" value="0" aria-label="Lowest price" oninput="setMinPrice(this)">
+                <input type="range" id="max-price" min="0" max="1500" step="5" value="1500" aria-label="Highest price" oninput="setMaxPrice(this)">
+            </div>
+        </div>
+
+        <div class="color-filter">
+            <div class="filter-label">Color <strong id="color-display">Any</strong></div>
+            <div class="dots" role="radiogroup" aria-label="Color">
+            <label class="dot any" title="Any color"><input type="radio" name="subcategory" value="" aria-label="Any color" checked onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Black" style="--dot: #23232b"><input type="radio" name="subcategory" value="Black" aria-label="Black" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Charcoal" style="--dot: #4a4f57"><input type="radio" name="subcategory" value="Charcoal" aria-label="Charcoal" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Gray" style="--dot: #959ca5"><input type="radio" name="subcategory" value="Gray" aria-label="Gray" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Silver" style="--dot: #d0d6db"><input type="radio" name="subcategory" value="Silver" aria-label="Silver" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="White" style="--dot: #ffffff"><input type="radio" name="subcategory" value="White" aria-label="White" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot clear" title="Clear"><input type="radio" name="subcategory" value="Clear" aria-label="Clear" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Tan" style="--dot: #d3b48c"><input type="radio" name="subcategory" value="Tan" aria-label="Tan" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Khaki" style="--dot: #bfb07a"><input type="radio" name="subcategory" value="Khaki" aria-label="Khaki" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Brown" style="--dot: #80522f"><input type="radio" name="subcategory" value="Brown" aria-label="Brown" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Burgundy" style="--dot: #7a1f35"><input type="radio" name="subcategory" value="Burgundy" aria-label="Burgundy" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Maroon" style="--dot: #8f2020"><input type="radio" name="subcategory" value="Maroon" aria-label="Maroon" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Red" style="--dot: #d63b2f"><input type="radio" name="subcategory" value="Red" aria-label="Red" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Orange" style="--dot: #ee8434"><input type="radio" name="subcategory" value="Orange" aria-label="Orange" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Yellow" style="--dot: #f6cf45"><input type="radio" name="subcategory" value="Yellow" aria-label="Yellow" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Olive" style="--dot: #7d8038"><input type="radio" name="subcategory" value="Olive" aria-label="Olive" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Green" style="--dot: #4c9f49"><input type="radio" name="subcategory" value="Green" aria-label="Green" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Mint" style="--dot: #a5e0c0"><input type="radio" name="subcategory" value="Mint" aria-label="Mint" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Teal" style="--dot: #1f8f8a"><input type="radio" name="subcategory" value="Teal" aria-label="Teal" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Turquoise" style="--dot: #45cfc4"><input type="radio" name="subcategory" value="Turquoise" aria-label="Turquoise" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Blue" style="--dot: #3a78cf"><input type="radio" name="subcategory" value="Blue" aria-label="Blue" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Navy" style="--dot: #24406c"><input type="radio" name="subcategory" value="Navy" aria-label="Navy" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Lavender" style="--dot: #b9a5e2"><input type="radio" name="subcategory" value="Lavender" aria-label="Lavender" onchange="setSubcategory(this)"><span></span></label>
+            <label class="dot" title="Pink" style="--dot: #f3a3b8"><input type="radio" name="subcategory" value="Pink" aria-label="Pink" onchange="setSubcategory(this)"><span></span></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-dave">
+        <p id="filter-count" aria-live="polite"></p>
+        <button type="button" id="filter-clear" class="btn btn-secondary" onclick="clearFilters()" hidden>Clear filters</button>
+    </div>
+</section>
+<div id="content" class="content"></div>
